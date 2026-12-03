@@ -21,7 +21,7 @@ ADD https://ganigeorgiev.com/meta/pocketbase/pocketbase/download/v${PB_VERSION}/
 RUN unzip /tmp/pb.zip -d /pb/
 
 # uncomment to copy the local pb_migrations dir into the image
-# COPY ./pb_migrations /pb/pb_migrations
+COPY ./pb_migrations /pb/pb_migrations
 
 # copy the JavaScript hooks and handlers into the image
 COPY --from=hooks-build /app/pb_hooks /pb/pb_hooks
