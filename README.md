@@ -105,3 +105,14 @@ When `SMTP_HOST` is unset, the hook leaves existing PocketBase mail settings alo
 When set, these environment values overwrite the corresponding Dashboard settings
 on each startup. PocketBase also persists the settings, including the SMTP password,
 in its database.
+
+## Password reset email
+
+Edit `src/templates/reset-password.ts` to change the EpicPOS password reset email.
+The startup hook applies its subject and HTML body to the `users` auth collection,
+independently of SMTP configuration. Changes made to this template in the Dashboard
+are overwritten on the next startup.
+
+The reset link uses PocketBase's built-in password reset page and the `{APP_URL}`
+and `{TOKEN}` placeholders. Set the application's public URL in Dashboard >
+Settings > Application so emailed links point to your deployed instance.
