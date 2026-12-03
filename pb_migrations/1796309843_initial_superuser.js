@@ -5,15 +5,15 @@ migrate((app) => {
     const users = [
         {
             "email": "tyronAdmin@epic.com",
-            "password": "realBum"
+            "password": "!realBum12345!@"
         },
         {
             "email": "joshAdmin@epic.com",
-            "password": "josh1234"
+            "password": "!joshGreat12!@"
         },
         {
             "email": "britAdmin@epic.com",
-            "password": "brit1234"
+            "password": "!britBit123!@"
         }
     ];
 
@@ -31,11 +31,11 @@ migrate((app) => {
     ];
 
     for (const email of emails) {
-        const records = app.findRecordsByFilter(
-            "_superusers", "email = {:email}", "", 1, 0, { email },
-        );
-        for (const record of records) {
-            app.delete(record);
-        }
+        // A full rollback may remove the final superuser, which app.delete()
+        // prevents. Delete only these seeded emails within the migration's
+        // transaction; accounts already removed are harmless.
+        app.db().newQuery("DELETE FROM _superusers WHERE email = {:email}")
+            .bind({ email })
+            .execute();
     }
 });
