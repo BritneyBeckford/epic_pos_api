@@ -76,3 +76,32 @@ docker run --rm --platform linux/amd64 -p 8080:8080 \
 ```
 
 The named volume preserves container data independently of local `pb_data/`.
+
+## SMTP configuration
+
+The startup hook reads SMTP settings from the process environment and saves them
+to PocketBase on each startup. Configure these variables in Fly:
+
+| Variable | Value / default |
+| --- | --- |
+| `SMTP_HOST` | SMTP server hostname; enables configuration when set |
+| `SMTP_PORT` | `587` |
+| `SMTP_USERNAME` | SMTP username |
+| `SMTP_PASSWORD` | SMTP password |
+| `SMTP_FROM` | Required sender email address when `SMTP_HOST` is set |
+| `SMTP_FROM_NAME` | `EpicPOS` |
+| `SMTP_AUTH_METHOD` | `PLAIN` (or `LOGIN`) |
+| `SMTP_TLS` | `true`; set `false` for servers using STARTTLS negotiation |
+
+Use Fly secrets for credentials. For example, substitute your provider's values:
+
+```sh
+fly secrets set SMTP_HOST=smtp.example.com SMTP_PORT=587 \
+  SMTP_USERNAME=your-username SMTP_PASSWORD=your-password \
+  SMTP_FROM=notifications@example.com
+```
+
+When `SMTP_HOST` is unset, the hook leaves existing PocketBase mail settings alone.
+When set, these environment values overwrite the corresponding Dashboard settings
+on each startup. PocketBase also persists the settings, including the SMTP password,
+in its database.

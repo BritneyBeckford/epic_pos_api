@@ -7,6 +7,12 @@ app = 'epicpos-api'
 primary_region = 'iad'
 
 [build]
+
+[mounts]
+  source = 'pb_data'
+  destination = '/pb/pb_data'
+  initial_size = '1gb'
+
 [http_service]
   internal_port = 8080
   force_https = true
