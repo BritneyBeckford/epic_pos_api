@@ -1,0 +1,14 @@
+{
+  "name": "epicpos-api",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "prestart": "npm run build",
+    "start": "./bin/pocketbase serve --http=127.0.0.1:8080 --dir=./pb_data --hooksDir=./pb_hooks"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,14 @@
+bin/pocketbase
+pb_data/
+.DS_Store
+node_modules/
+pb_hooks/
+
+# Terraform local state and working files
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfplan
+terraform/*.tfvars
+terraform/*.tfvars.json
+terraform/crash.log

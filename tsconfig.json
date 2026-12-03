@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2015",
+    "module": "CommonJS",
+    "rootDir": "src",
+    "outDir": "pb_hooks",
+    "strict": true,
+    "noEmitOnError": true,
+    "skipLibCheck": true,
+    "types": [],
+    "lib": ["ES2015"]
+  },
+  "include": ["src/**/*.ts", "types/**/*.d.ts"]
+}
